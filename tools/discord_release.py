@@ -12,7 +12,7 @@ import json, os, re, sys, urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "kota-zo/myspoti")
 GREEN = 0x1ED760
-LOGO = f"https://raw.githubusercontent.com/{REPO}/main/docs/brand/myspoti-logo-512.png"
+LOGO = f"https://raw.githubusercontent.com/{REPO}/main/docs/brand/tmusic-logo-512.png"
 MAX_DESCRIPTION = 3900  # Discord allows 4096 in an embed description
 
 

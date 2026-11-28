@@ -40,5 +40,5 @@ See git history on this fork. Main touchpoints:
 
 - `base/app/build.gradle.kts` — application id and label
 - `base/app/src/main/java/.../LookPref.kt` — default Immersive
-- `base/app/src/main/res/values/myspoti_strings.xml` — Tmusic branding strings
+- `base/app/src/main/res/values/tmusic_strings.xml` — Tmusic branding strings
 - `base/app/src/main/res/drawable/ic_launcher_*.xml` — icon

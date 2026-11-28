@@ -1,5 +1,8 @@
 pluginManagement {
     repositories {
+        maven("https://maven.cefrium.com") {
+            content { includeGroup("com.cefrium") }
+        }
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -22,10 +25,13 @@ dependencyResolutionManagement {
         maven("https://jitpack.io") {
             content { includeGroupByRegex("com\\.github\\..*") }
         }
+        maven("https://maven.cefrium.com") {
+            content { includeGroup("com.cefrium") }
+        }
     }
 }
 
-rootProject.name = "Myspoti"
+rootProject.name = "Tmusic"
 include(":app")
 include(":api")
 include(":extensions")

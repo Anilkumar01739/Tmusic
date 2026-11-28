@@ -49,7 +49,7 @@ Package it (a zip with the manifest and the script at its root, nothing else but
 files below):
 
 ```
-myspoti-ext pack ./my-lyrics        # writes io.github.you.lyrics-1.0.0.zip, prints its sha256
+tmusic-ext pack ./my-lyrics        # writes io.github.you.lyrics-1.0.0.zip, prints its sha256
 ```
 
 A package may hold `manifest.json`, the `main` script, `icon.png` (or the PNG named by the
@@ -58,8 +58,8 @@ zip, 1 MB for the script, 256 KB for the icon. The zip is built the same way eve
 order and dates), so anyone can rebuild it and compare the sha256.
 
 How an extension reaches people: its own GitHub repository, found by the store through the topic
-`myspoti-extension` (section 9), the official repository's optional list of verified extensions or a repository the user adds at their own risk. A repository is a folder of packages
-and an `index.json` (`myspoti-ext index <folder> <name>` writes it). The index can also list
+`tmusic-extension` (section 9), the official repository's optional list of verified extensions or a repository the user adds at their own risk. A repository is a folder of packages
+and an `index.json` (`tmusic-ext index <folder> <name>` writes it). The index can also list
 extensions every Myspoti must turn off (`blocked`: an id, optionally some package sha256, a reason).
 
 An index entry is the manifest's fields (`id`, `name`, `version`, `versionCode`, `apiVersion`,
@@ -72,7 +72,7 @@ ignores them, an index without them still reads):
 
 | Field | Type | Shown |
 |---|---|---|
-| `icon_url` | string | The icon before download: a PNG, absolute or relative to the index (`myspoti-ext index` writes `icons/<id>.png`). `icon`, the older name, is still read. |
+| `icon_url` | string | The icon before download: a PNG, absolute or relative to the index (`tmusic-ext index` writes `icons/<id>.png`). `icon`, the older name, is still read. |
 | `updated_at` | string | ISO 8601 date the version was listed (`2026-10-23`); `index` keeps it while the package's sha256 is unchanged. |
 | `category`, `tags`, `changelog` | | As in the manifest. |
 | `min_app_version` | string | As the manifest's `minAppVersion`: the row says "Requires Myspoti X or newer" and its Install button is off. |
@@ -122,7 +122,7 @@ extensions did there ("Lyrics of X from Y", "Skipped by Z") with a one-tap Turn 
 | `replaces` | string[] | `[]` | Extension ids this one takes the place of (10 at most): installing it offers to turn them off. |
 | `conflictsWith` | string[] | `[]` | Extension ids that must not run with this one (10 at most): the user picks which to keep. Either side declaring it is enough. |
 | `icon` | string | none | A `.png` at the root of the package (square, 256 px or less). Without it, `icon.png` is used if the package has one, else a tile with the name's first letter. |
-| `category` | string | `other` | Where the store files it, one of a fixed list: `lyrics` (needs `lyrics.provide` or `trackinfo.provide`), `playback` (Playback & audio: a `playback.*`, `audio.source` or `player.buttons` action), `library` (`library.read`, `library.write` or `playlists.write`), `discovery` (`home.sections`, `search.provide` or `spotify.catalog`), `stats` (`playback.events` or `library.read`), `look` (Look & feel: a blocks action or `webview.page`), `social` (`network`, `library.read` or `spotify.catalog`), `tools`, `other`. A category the actions do not fit, or an unknown one, is filed under `other` (`myspoti-ext check` says so); an extension with `download.source` is always under `tools`. `tags` are shown and found by the search, not filtered on. |
+| `category` | string | `other` | Where the store files it, one of a fixed list: `lyrics` (needs `lyrics.provide` or `trackinfo.provide`), `playback` (Playback & audio: a `playback.*`, `audio.source` or `player.buttons` action), `library` (`library.read`, `library.write` or `playlists.write`), `discovery` (`home.sections`, `search.provide` or `spotify.catalog`), `stats` (`playback.events` or `library.read`), `look` (Look & feel: a blocks action or `webview.page`), `social` (`network`, `library.read` or `spotify.catalog`), `tools`, `other`. A category the actions do not fit, or an unknown one, is filed under `other` (`tmusic-ext check` says so); an extension with `download.source` is always under `tools`. `tags` are shown and found by the search, not filtered on. |
 | `tags` | string[] | `[]` | 8 at most, each 1 to 24 characters: lower case letters, digits, spaces, `-`. The store's search finds them. |
 | `minAppVersion` | string | none | The oldest Myspoti it works on (`"2.0.2"`, `"2.0.2-beta.4"`), compared like semantic versions (a release is newer than its betas). An older Myspoti shows "Requires Myspoti 2.0.2 or newer" and does not install it. |
 | `changelog` | string | `""` | What changed in this version, 2000 characters at most: shown on the store page and before an update. |
@@ -140,7 +140,7 @@ An action entry: `{ "name": "...", "why": "...", "hosts": [...] }`.
   no scheme, no path, no `localhost`.
 
 **Old manifests** (before actions: `provides` + `permissions`) still load and install, mapped to
-actions (section 4.1); `myspoti-ext check` says so. `actions` cannot be mixed with them.
+actions (section 4.1); `tmusic-ext check` says so. `actions` cannot be mixed with them.
 
 A setting: `{ "key", "type", "label", "description", "default", "options", "section"?, "role"?, "perNetwork"? }`.
 
@@ -166,7 +166,7 @@ A setting: `{ "key", "type", "label", "description", "default", "options", "sect
     value as `quality` to every extension in `download-source`.
   An extension below the first one, turned off or not installed shows nothing there. Without
   `section`, a setting is on your page only, as always. An unknown value is ignored (your page only);
-  `myspoti-ext check` warns. A section is only ever shown for an extension that asks the matching
+  `tmusic-ext check` warns. A section is only ever shown for an extension that asks the matching
   action (`audio.source`, `download.source`).
 - `role` (optional): `"quality"`, on a `choice` with a `section`, one per section at most: your
   extension's quality. Shown first-class in that section (in the place of the app's), and its value
@@ -228,7 +228,7 @@ Settings → Downloads while it is the first downloader:
 ]
 ```
 
-`myspoti-ext check` prints every problem in plain words.
+`tmusic-ext check` prints every problem in plain words.
 
 ## 3. Hooks
 
@@ -591,7 +591,7 @@ file or content access, no navigation (links do nothing), no new windows, no sto
 no geolocation. Everything it loads is fetched by the app: GET over https from the hosts your
 `network` action lists (any host only with `network.any`), never a local or Spotify address, without
 cookies; a Content-Security-Policy says the same (no frames, no forms). The only bridge is
-`MyspotiPage.postMessage(text)`, to your own extension: your `message` hook receives it (parsed
+`TmusicPage.postMessage(text)`, to your own extension: your `message` hook receives it (parsed
 JSON if it is JSON) and its answer is dispatched to the page as a `message` event
 (`window.addEventListener('message', e => e.data)`). `myspoti.page.post(data)` sends to the page
 at any time, if it is open.
@@ -702,7 +702,7 @@ until the user accepts them all with the same tick.
 |---|---|---|---|---|---|
 | `playback.control` | PlayCircle | Control playback | normal | shared | `myspoti.player.play/pause/next/previous/seek`; `spotify.player` play, pause, resume, seek, next, previous, shuffle, repeat, volume, speed, skipTo; `spotify.devices` transfer, pullHere |
 | `playback.queue` | QueueMusic | Edit the queue | normal | shared | `spotify.player` addToQueue, playNext, moveInQueue, removeFromQueue, clearQueue |
-| `playback.events` | GraphicEq | Know what you play | normal | shared | `myspoti.player.current()`, `myspoti.on('track' \| 'playback')`, `spotify.player` state, queue, volume, media (`myspoti.spotify.media`) |
+| `playback.events` | GraphicEq | Know what you play | normal | shared | `myspoti.player.current()`, `myspoti.on('track' \| 'playback')`, `spotify.player` state, queue, volume, media (`tmusic.spotify.media`) |
 | `lyrics.provide` | Lyrics | Provide lyrics | normal | additive, takeover | `lyrics` hook |
 | `trackinfo.provide` | Info | Add song details | normal | additive, takeover | `trackinfo` hook |
 | `audio.source` | Headphones | Play audio from elsewhere | **critical** | ordered, takeover | `audio-source` hook |
@@ -811,7 +811,7 @@ A script that throws while loading fails to load, with `file:line` in the messag
 | `myspoti.player.play()`, `.pause()`, `.next()`, `.previous()`, `.seek(ms)` | Myspoti's own player. `playback.control`, through the arbiter (4.2). Return `true` if it was done. |
 | `myspoti.ui.refresh(place)` | Section 3, blocks. The place's action. |
 | `myspoti.page.post(data)` | Section 3, pages. `webview.page`. |
-| `myspoti.spotify.<area>.<method>(...)` | Section 6. |
+| `tmusic.spotify.<area>.<method>(...)` | Section 6. |
 | `myspoti.attest.enroll(challenge)` / `.publicKey()` / `.sign(text)` / `.reset()` | Section 10. A signing key of its own in the phone's hardware keystore, with its key attestation, to prove requests to your own server. Needs `attest`. |
 | `myspoti.notify(text)` | A short message on screen, 200 characters, with your extension's name. `notify`. |
 | `myspoti.log(...)`, `console.log/info/warn/error(...)` | Same thing: arguments joined by spaces, objects as JSON, 2000 characters at most. |
@@ -820,7 +820,7 @@ A script that throws while loading fails to load, with `file:line` in the messag
 | `myspoti.util.hmacSha256(key, text)` | Lower-case hex. |
 
 `myspoti.player` (needs `playback.events` / `playback.control`) is Myspoti's own player. The
-Spotify account's player (what the Web Player is playing) is `myspoti.spotify.player`, with the
+Spotify account's player (what the Web Player is playing) is `tmusic.spotify.player`, with the
 playback actions.
 
 ### `myspoti.http`
@@ -874,15 +874,15 @@ and `"provides": []`.)
 
 ## 6. Spotify access
 
-`myspoti.spotify.<area>.<method>(...args)` talks to the account signed in to Myspoti. Areas:
+`tmusic.spotify.<area>.<method>(...args)` talks to the account signed in to Myspoti. Areas:
 `player`, `search`, `catalog`, `library`, `playlists`, `home`, `podcasts`, `users`, `extras`,
 `devices`, `recents`, `blends`, `raw`. The object is built from the app's own method table, so a
 method that is not in the tables below does not exist (`undefined`). Jam (live shared sessions) is
 not exposed.
 
 ```js
-var r = myspoti.spotify.search.tracks('papaoutai');       // needs spotify.catalog
-myspoti.spotify.library.add([r.items[0].uri]);             // needs library.write
+var r = tmusic.spotify.search.tracks('papaoutai');       // needs spotify.catalog
+tmusic.spotify.library.add([r.items[0].uri]);             // needs library.write
 ```
 
 **Arguments** are positional. Optional ones may be left out or `null`. Defaults are in the tables.
@@ -983,7 +983,7 @@ type means optional/nullable. Returns of "—" mean `null`.
 | `setLocalMute(on: boolean)` | `playback.mirror` (critical) | write | Keeps Spotify playing unheard on this phone (`myspoti.features` has `player.localMute` only when the user granted `playback.mirror`). It can keep Spotify playing silently and counts listens on the user's Spotify account, so the user ticks the accept-risk box. Host rules, whatever the script does: honoured only while Myspoti's own local / extension player is playing; one extension at a time; at most one enable per 20 s; cleared by itself on track change, local pause or stop, the local track's duration, and when the extension is disabled, uninstalled, blocked or crashes. Refused while Myspoti's own Connect mirror (Settings, "Count extension plays on Spotify", on by default) plays the song on the page itself, and an extension's mirror ends when that one starts. Both players show "Spotify mirrored by <extension>", and the Activity log and Logbook record each enable and clear. Existing installs do not have it until the user accepts the action through the update / consent flow. |
 | `setSpeed(speed: number)` | — | write |  |
 
-`media(trackUri)` (also `myspoti.spotify.media(trackUri)`) returns the media manifest Spotify sent the
+`media(trackUri)` (also `tmusic.spotify.media(trackUri)`) returns the media manifest Spotify sent the
 player for that song: `{ uri, manifest }`, exactly as sent. It has the formats and `file_id`s, for
 example `manifest.file_ids_mp4[0].file_id`. It returns `null` when the player was not sent that song.
 Only songs queued in the player count, and the last 200 are kept. `trackUri` must be a `spotify:track:`
@@ -1250,7 +1250,7 @@ is. `playlists.setCover` takes a JPEG as base64.
 | Recursion | 800 interpreter frames |
 | Time spent waiting for the user to confirm | Not counted |
 | `myspoti.http` | 120 requests/min, 5 MB per response, 20 s per request, https only; `http.all`: 4 at once |
-| `myspoti.spotify` | 60 calls/min, 256 KB of arguments, 1000 items per list, 2 MB per answer |
+| `tmusic.spotify` | 60 calls/min, 256 KB of arguments, 1000 items per list, 2 MB per answer |
 | `myspoti.attest` | `sign` 120/min and 64 KB of text; `enroll` 5/hour and a challenge of 128 bytes |
 | Storage | 512 KB (keys and values together) |
 | Sign-in page | One at a time |
@@ -1263,11 +1263,11 @@ is. `playlists.setCover` takes a JPEG as base64.
 
 ## 8. Testing on a computer
 
-`myspoti-ext` runs an extension the way the app would, without a phone. From `base/`:
+`tmusic-ext` runs an extension the way the app would, without a phone. From `base/`:
 
 ```
 ./gradlew :extensions-cli:installDist
-extensions-cli/build/install/myspoti-ext/bin/myspoti-ext <command> ...
+extensions-cli/build/install/tmusic-ext/bin/tmusic-ext <command> ...
 ```
 
 (`./gradlew :extensions-cli:run --args="..."` works too, but may not pass your terminal's input
@@ -1309,13 +1309,13 @@ memory for the run (`test --state` keeps it in a file).
 `player: <action>` and answer `true`. `myspoti.player.current()` returns the `--title` track.
 `http` is real (same host rules as the app).
 
-**Spotify.** Without `--cdp`, every `myspoti.spotify` call throws, so you can test lyrics and audio
+**Spotify.** Without `--cdp`, every `tmusic.spotify` call throws, so you can test lyrics and audio
 code but not Spotify code. With `--cdp PORT` (or `--cdp http://host:PORT`) the calls run against
 the account signed in to the Web Player of a Chrome you started yourself:
 
 ```
 google-chrome --user-data-dir=$HOME/.myspoti-chrome --remote-debugging-port=9222   # sign in to open.spotify.com once
-myspoti-ext run ./my-ext lyrics --title "Papaoutai" --artist Stromae --cdp 9222
+tmusic-ext run ./my-ext lyrics --title "Papaoutai" --artist Stromae --cdp 9222
 ```
 
 The runner reloads that Web Player page, waits (60 s at most) for it, and stops if nobody is signed
@@ -1328,13 +1328,13 @@ the question on stderr and reads one line from stdin:
 Allow it? [y/N]
 ```
 
-`y` or `yes` allows; anything else, or end of input, refuses (so `echo y | myspoti-ext ...`
+`y` or `yes` allows; anything else, or end of input, refuses (so `echo y | tmusic-ext ...`
 allows every question, a script run with no input refuses them all).
 
 **Limits of `check`.** It never calls a hook or an event and has no account, no current track and
 no network of its own: it only reads the manifest and runs the script's top level once with all
 rights granted. A bug inside `provide('lyrics', ...)`, a wrong response shape, a missing host,
-or a `myspoti.spotify` call fail only under `run`. A top-level call to `myspoti.spotify` fails in
+or a `tmusic.spotify` call fail only under `run`. A top-level call to `tmusic.spotify` fails in
 `check`. `run ... track` prints `delivered` even if the listener threw: read the `failed: ...` line
 on stderr.
 
@@ -1414,7 +1414,7 @@ box as the install prompt, and **Accept** (enabled once the box is ticked) / **K
 stays on the phone: **Revert to X** on the extension's page brings it back in one tap (and the
 version left is not reapplied by itself).
 
-**Kill switch.** Once a day the app reads `blocked.json` from `kota-zo/myspoti-extensions` (a
+**Kill switch.** Once a day the app reads `blocked.json` from `kota-zo/tmusic-extensions` (a
 missing file is an empty list): `{ "blocked": [{ "id": "…", "sha256": ["…"], "reason": "…" }],
 "flagged": [{ "id": "…", "reason": "…" }] }`. A blocked id (every package, or the hashes listed) is
 turned off with a notice and cannot be turned on, installed or reverted to; a flagged one (reported
@@ -1423,7 +1423,7 @@ and confirmed) is hidden from the store.
 ### 9.2 In the store
 
 The store searches GitHub once per visit (cached 6 hours) for public repositories with the topic
-`myspoti-extension`, up to 100, and reads each one's `manifest.json` on the default branch (a
+`tmusic-extension`, up to 100, and reads each one's `manifest.json` on the default branch (a
 missing or refused manifest leaves the repository out). They are listed under **On GitHub**, by
 score, then the most recently updated.
 
@@ -1436,17 +1436,17 @@ signs in with GitHub (device code, no password in the app) once that is enabled.
 
 Hidden behind **Show all**: blocked or flagged extensions, a score under 0.4 with 10 votes or more,
 and repositories not updated for 18 months. Every store page has **Report**: it opens a prefilled
-report form (`report-extension.yml`) on `kota-zo/myspoti-extensions` in the browser (the extension's id, version, repository and
+report form (`report-extension.yml`) on `kota-zo/tmusic-extensions` in the browser (the extension's id, version, repository and
 sha256; nothing about the user).
 
 ### 9.3 Publish in 5 minutes
 
 Nobody approves an extension: you publish it in your own GitHub repository, and the store finds it
 by its topic. Myspoti does not host, review or endorse third-party extensions; read the
-[policy](https://github.com/kota-zo/myspoti-extensions/blob/main/POLICY.md) (no DRM circumvention,
+[policy](https://github.com/kota-zo/tmusic-extensions/blob/main/POLICY.md) (no DRM circumvention,
 piracy, credential theft, fake plays, malware) before you publish.
 
-1. **Start from the template**, `github.com/kota-zo/myspoti-extension-template` (to be published):
+1. **Start from the template**, `github.com/kota-zo/tmusic-extension-template` (to be published):
    "Use this template" creates a public repository with this layout, everything at the root:
 
    ```
@@ -1462,12 +1462,12 @@ piracy, credential theft, fake plays, malware) before you publish.
    Other files and folders (screenshots, sources, workflows) can live there too: the app keeps only
    the package files above.
 2. Rename the `id` (it never changes afterwards), edit `manifest.json` and `main.js`, and check it:
-   `myspoti-ext check .` (section 8) must print no problem.
-3. Add the topic **`myspoti-extension`** to the repository (About, Topics). The store finds it
+   `tmusic-ext check .` (section 8) must print no problem.
+3. Add the topic **`tmusic-extension`** to the repository (About, Topics). The store finds it
    within 6 hours.
 4. Release: raise `version` and `versionCode`, tag (`git tag v1.0.0 && git push origin v1.0.0`).
    The template's workflow checks that the tag matches `version`, builds the deterministic
-   `extension.zip` and attaches it to a GitHub release (by hand: `myspoti-ext pack .`'s zip renamed
+   `extension.zip` and attaches it to a GitHub release (by hand: `tmusic-ext pack .`'s zip renamed
    **`extension.zip`**; without it, the tag's archive is used). Every phone gets it within a day, by
    itself if it asks nothing new.
 5. Optional: open the `Ratings` issue with the `myspoti-ratings` label, from your own account
@@ -1477,7 +1477,7 @@ Changing an action, a host or a `why` in an update is fine: users are asked once
 words. Keep `id` and the repository: a changed one is shown as a different source.
 
 **Reports and takedowns.** The Report button on a store page opens the report form of
-`kota-zo/myspoti-extensions` (prefilled with the id, version, source and sha256); reports, legal
+`kota-zo/tmusic-extensions` (prefilled with the id, version, source and sha256); reports, legal
 notices and counter-notices can also go to myspoti.app@gmail.com. On a valid report the owner adds
 the extension to `blocked.json` (turned off on every phone, with the reason) or `flagged` (hidden
 from the store); see `POLICY.md` and `REPORTING.md` in that repository. The same repository can also
@@ -1517,7 +1517,7 @@ made the key and how the phone's keystore and boot state look.
 It proves that the key lives in Android hardware (the attestation's security level is
 StrongBox or TrustedEnvironment, never Software), that **the app package made it** (the attestation
 extension, `attestationApplicationId`, holds the package name and the SHA-256 digest of the
-certificate that signed the app: `app.myspoti` or `app.myspoti.beta`, signed by the key you pin),
+certificate that signed the app: `app.tmusic` or `app.tmusic.beta`, signed by the key you pin),
 and that your server asked for it (the challenge). Every later signature then comes from that key.
 
 It does **not** prove that the build is untouched: on a rooted phone, or with a patched official
@@ -1546,8 +1546,8 @@ by uninstalling.
    description): check `attestationChallenge` equals your challenge, `attestationSecurityLevel` is
    StrongBox or TrustedEnvironment, and in the authorization lists that the key is an EC P-256 key
    with purpose `SIGN`, with no `ALL_APPLICATIONS` and no software-only part.
-4. **Check the app.** In `attestationApplicationId`: the package name is `app.myspoti` (or
-   `app.myspoti.beta` if you accept the beta), and one of the signing certificate digests is the
+4. **Check the app.** In `attestationApplicationId`: the package name is `app.tmusic` (or
+   `app.tmusic.beta` if you accept the beta), and one of the signing certificate digests is the
    SHA-256 of the release certificate **you choose to pin** (`apksigner verify --print-certs` on
    the official APK). Optionally also read the root of trust (verified boot, locked bootloader).
 5. **Store** the key against the account or install, with the time and the level you saw.
@@ -1587,8 +1587,8 @@ function signedPost(path, body) {
 
 (manifest: `"actions": [{ "name": "attest", "why": "Lets my server know this is a real Myspoti" }, { "name": "network", "hosts": ["api.example.com"], "why": "Talks to my server" }]`.)
 
-On a computer, `myspoti-ext` gives each extension a **software** EC P-256 key kept in
-`~/.myspoti-ext/attest/` (or under `$MYSPOTI_EXT_HOME`), and a one-certificate self-signed
+On a computer, `tmusic-ext` gives each extension a **software** EC P-256 key kept in
+`~/.tmusic-ext/attest/` (or under `$MYSPOTI_EXT_HOME`), and a one-certificate self-signed
 "chain" that says `TEST-ONLY` and carries the challenge in an extension of a private OID. It is
 there to test your signatures and your enrolment flow; a server that verifies the chain as in
 step 2 must refuse it, since it is not hardware-backed and not Google's.

@@ -3,7 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/Anilkumar01739/Tmusic?label=download)](https://github.com/Anilkumar01739/Tmusic/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/github/license/Anilkumar01739/Tmusic)](LICENSE)
 
-**Tmusic** is a Spotify client for Android with an **iPhone-style Immersive UI**, ad blocking on a free account, and **offline downloads** through installable extensions. Sign in with your normal Spotify account; Tmusic never sees your password.
+**Tmusic** is a Spotify client for Android with an **iPhone-style Immersive UI**, ad blocking on a free account, and **built-in offline downloads**. Sign in with your normal Spotify account; Tmusic never sees your password.
 
 | | |
 |---|---|
@@ -25,18 +25,17 @@
 
 ## Download songs
 
-Tmusic does not ship a built-in download server. To save tracks offline:
+1. On any song, open the **⋮** menu → **Download** (albums and playlists support bulk download too).
+2. Files stay **encrypted inside the app** on your phone.
+3. In **Settings → Downloads**, choose quality (or turn downloads off).
 
-1. **Settings → Extensions** → install a **download-source** extension (community repos use the topic `myspoti-extension` on GitHub).
-2. On any song, open the **⋮** menu → **Download** (albums and playlists support bulk download too).
-3. Files stay **encrypted inside the app** on your phone.
+Downloads need network access and match tracks via YouTube Music (lossy audio, not Spotify FLAC).
 
 ## Features
 
 - Spotify home, search, library, playlists, Connect, Android Auto
 - No audio/video ads on a free account (via the official Web Player bridge)
 - Word-by-word lyrics, music videos, Genius song meanings
-- Reorder playback sources in **Settings → Playback**
 - Classic look still available under **Settings → Display**
 
 ## Build from source

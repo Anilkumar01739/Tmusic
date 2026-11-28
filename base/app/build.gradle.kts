@@ -4,6 +4,13 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    id("com.cefrium") version "0.22.0"
+}
+
+// Cefrium already ships org.chromium.base. Play Services Cronet pulls the same
+// classes in cronet-shared, and the app cannot dex both.
+configurations.configureEach {
+    exclude(group = "org.chromium.net", module = "cronet-shared")
 }
 
 val keystorePropertiesFile = rootProject.file("keystore/keystore.properties")
@@ -15,7 +22,7 @@ val keystoreProperties = Properties().apply {
 
 
 android {
-    namespace = "app.myspoti.engine"
+    namespace = "app.tmusic.engine"
     compileSdk = 37
 
     // Tmusic fork: installs separately from upstream Myspoti (app.tmusic / app.tmusic.stable).
@@ -24,7 +31,7 @@ android {
     defaultConfig {
         applicationId = if (beta) "app.tmusic" else "app.tmusic.stable"
         manifestPlaceholders["appLabel"] = if (beta) "Tmusic" else "Tmusic"
-        // The adb command line (com.music.spotui.cli): betas and debug builds only.
+        // The adb command line (com.music.tmusic.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = beta.toString()
         minSdk = 29
         targetSdk = 36
@@ -33,7 +40,7 @@ android {
         versionName = version
         // GitHub "owner/repo" whose releases the app checks for updates; empty = off
         // (local builds). CI sets it to the repository it builds.
-        buildConfigField("String", "UPDATE_REPO", "\"${(findProperty("updateRepo") as String?) ?: System.getenv("MYSPOTI_UPDATE_REPO") ?: ""}\"")
+        buildConfigField("String", "UPDATE_REPO", "\"${(findProperty("updateRepo") as String?) ?: System.getenv("TMUSIC_UPDATE_REPO") ?: System.getenv("MYSPOTI_UPDATE_REPO") ?: ""}\"")
         ndk {
             // -Pabis=arm64-v8a: a smaller test APK for one phone.
             abiFilters += (findProperty("abis") as String?)?.split(",") ?: listOf("arm64-v8a", "armeabi-v7a")
@@ -73,9 +80,8 @@ android {
 
     buildTypes {
         debug {
-            // Installs next to the release apps (own data, own sign-in).
-            applicationIdSuffix = ".dev"
-            manifestPlaceholders["appLabel"] = "Tmusic dev"
+            // Same application id as beta; debug signing keeps a separate install from Play/signed builds.
+            manifestPlaceholders["appLabel"] = "Tmusic"
             manifestPlaceholders["cliEnabled"] = "true"
         }
         release {
@@ -86,7 +92,7 @@ android {
             // beta on the test phone without replacing the signed beta installed there.
             if (findProperty("overDev") != null) {
                 applicationIdSuffix = ".dev"
-                manifestPlaceholders["appLabel"] = "Tmusic dev"
+                manifestPlaceholders["appLabel"] = "Tmusic"
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -104,12 +110,21 @@ android {
     }
 }
 
+// Cefrium's SDK is class-file 69. Bytecode stays 17; the compiler itself must be JDK 25.
+java {
+    toolchain {
+        languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(25))
+    }
+}
+tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
+    options.isFork = true
+    options.forkOptions.memoryMaximumSize = "3g"
+}
+
 dependencies {
     implementation(project(":host-android"))
     // Third-party extensions: the sandbox (Rhino), manifests, packages and catalogues.
     implementation(project(":extensions"))
-    // Jam: scan the invite QR code (Google code scanner, no camera permission).
-    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     testImplementation("junit:junit:4.13.2")
     // The real org.json in unit tests (android.jar only has stubs).
     testImplementation("org.json:json:20240303")
@@ -164,6 +179,8 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.8.0")
     implementation("androidx.media3:media3-datasource:1.8.0")
     implementation("androidx.media3:media3-database:1.8.0")
+    // Embedded Chromium for Spotify sign-in. The player stays on the WebView.
+    implementation("com.cefrium:cefrium-sdk:0.22.0")
 
 
 
